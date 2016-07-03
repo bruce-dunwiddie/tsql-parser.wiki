@@ -11,7 +11,7 @@ Code:
 		{
 			static void Main(string[] args)
 			{
-				foreach (TSQLToken token in TSQLLexer.ParseTokens(@"
+				foreach (TSQLToken token in TSQLTokenizer.ParseTokens(@"
 					CREATE VIEW [HumanResources].[vEmployee] 
 					AS 
 					SELECT 
