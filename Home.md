@@ -1,3 +1,113 @@
+## Select Statement Parsing
+
+Code:
+
+	using System;
+
+	using TSQL;
+	using TSQL.Statements;
+	using TSQL.Tokens;
+
+	namespace TSQLParserExample
+	{
+		class Program
+		{
+			static void Main(string[] args)
+			{
+				TSQLSelectStatement select = TSQLStatementReader.ParseStatements(@"
+					SELECT OrderDateKey, SUM(SalesAmount) AS TotalSales
+					FROM FactInternetSales
+					GROUP BY OrderDateKey
+					HAVING OrderDateKey > 20010000
+					ORDER BY OrderDateKey;")[0] as TSQLSelectStatement;
+
+				Console.WriteLine("SELECT:");
+				foreach (TSQLToken token in select.Select.Tokens)
+				{
+					Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+				}
+
+				if (select.From != null)
+				{
+					Console.WriteLine("FROM:");
+					foreach (TSQLToken token in select.From.Tokens)
+					{
+						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+					}
+				}
+
+				if (select.Where != null)
+				{
+					Console.WriteLine("WHERE:");
+					foreach (TSQLToken token in select.Where.Tokens)
+					{
+						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+					}
+				}
+
+				if (select.GroupBy != null)
+				{
+					Console.WriteLine("GROUP BY:");
+					foreach (TSQLToken token in select.GroupBy.Tokens)
+					{
+						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+					}
+				}
+
+				if (select.Having != null)
+				{
+					Console.WriteLine("HAVING:");
+					foreach (TSQLToken token in select.Having.Tokens)
+					{
+						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+					}
+				}
+
+				if (select.OrderBy != null)
+				{
+					Console.WriteLine("ORDER BY:");
+					foreach (TSQLToken token in select.OrderBy.Tokens)
+					{
+						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
+					}
+				}
+
+				Console.ReadLine();
+			}
+		}
+	}
+
+Result:
+
+	SELECT:
+		type: Keyword, value: SELECT
+		type: Identifier, value: OrderDateKey
+		type: Character, value: ,
+		type: Identifier, value: SUM
+		type: Character, value: (
+		type: Identifier, value: SalesAmount
+		type: Character, value: )
+		type: Keyword, value: AS
+		type: Identifier, value: TotalSales
+	FROM:
+		type: Keyword, value: FROM
+		type: Identifier, value: FactInternetSales
+	GROUP BY:
+		type: Keyword, value: GROUP
+		type: Keyword, value: BY
+		type: Identifier, value: OrderDateKey
+	HAVING:
+		type: Keyword, value: HAVING
+		type: Identifier, value: OrderDateKey
+		type: Operator, value: >
+		type: NumericLiteral, value: 20010000
+	ORDER BY:
+		type: Keyword, value: ORDER
+		type: Keyword, value: BY
+		type: Identifier, value: OrderDateKey
+
+## Token Parsing
+
 Code:
 
 	using System;
