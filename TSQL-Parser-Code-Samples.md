@@ -18,9 +18,9 @@ Code:
 
 	namespace TSQLParserExample
 	{
-		class Program
+		public class Program
 		{
-			static void Main(string[] args)
+			public static void Main(string[] args)
 			{
 				TSQLSelectStatement select = TSQLStatementReader.ParseStatements(@"
 					SELECT OrderDateKey, SUM(SalesAmount) AS TotalSales
@@ -79,8 +79,6 @@ Code:
 						Console.WriteLine("\ttype: " + token.Type.ToString() + ", value: " + token.Text);
 					}
 				}
-
-				Console.ReadLine();
 			}
 		}
 	}
@@ -113,6 +111,8 @@ Result:
 		type: Keyword, value: ORDER
 		type: Keyword, value: BY
 		type: Identifier, value: OrderDateKey
+
+Fiddle: https://dotnetfiddle.net/R8yhFu
 
 ## Token Parsing
 
@@ -166,9 +166,9 @@ Code:
 
 	namespace TSQLParserExample
 	{
-		class Program
+		public class Program
 		{
-			static void Main(string[] args)
+			public static void Main(string[] args)
 			{
 				foreach (TSQLToken token in TSQLTokenizer.ParseTokens(@"
 					CREATE VIEW [HumanResources].[vEmployee] 
@@ -212,8 +212,6 @@ Code:
 				{
 					Console.WriteLine("type: " + token.Type.ToString() + ", value: " + token.Text);
 				}
-
-				Console.ReadLine();
 			}
 		}
 	}
@@ -425,3 +423,5 @@ Result:
 	type: Character, value: .
 	type: Identifier, value: [BusinessEntityID]
 	type: Character, value: ;
+
+Fiddle: https://dotnetfiddle.net/zT5jdv
