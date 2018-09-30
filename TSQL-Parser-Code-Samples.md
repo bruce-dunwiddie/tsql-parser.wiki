@@ -1,15 +1,17 @@
 ## Select Statement Parsing
 
-T-SQL:
+Fiddle: https://dotnetfiddle.net/R8yhFu
 
+T-SQL:
+```sql
 	SELECT OrderDateKey, SUM(SalesAmount) AS TotalSales
 	FROM FactInternetSales
 	GROUP BY OrderDateKey
 	HAVING OrderDateKey > 20010000
 	ORDER BY OrderDateKey;
-
+```
 Code:
-
+```csharp
 	using System;
 
 	using TSQL;
@@ -82,7 +84,7 @@ Code:
 			}
 		}
 	}
-
+```
 Result:
 
 	SELECT:
@@ -112,12 +114,12 @@ Result:
 		type: Keyword, value: BY
 		type: Identifier, value: OrderDateKey
 
-Fiddle: https://dotnetfiddle.net/R8yhFu
-
 ## Token Parsing
 
-T-SQL:
+Fiddle: https://dotnetfiddle.net/zT5jdv
 
+T-SQL:
+```sql
 	CREATE VIEW [HumanResources].[vEmployee] 
 	AS 
 	SELECT 
@@ -156,9 +158,9 @@ T-SQL:
 		ON pp.[PhoneNumberTypeID] = pnt.[PhoneNumberTypeID]
 		LEFT OUTER JOIN [Person].[EmailAddress] ea
 		ON p.[BusinessEntityID] = ea.[BusinessEntityID];
-
+```
 Code:
-
+```csharp
 	using System;
 
 	using TSQL;
@@ -215,7 +217,7 @@ Code:
 			}
 		}
 	}
-
+```
 Result:
 
 	type: Keyword, value: CREATE
@@ -423,5 +425,3 @@ Result:
 	type: Character, value: .
 	type: Identifier, value: [BusinessEntityID]
 	type: Character, value: ;
-
-Fiddle: https://dotnetfiddle.net/zT5jdv
