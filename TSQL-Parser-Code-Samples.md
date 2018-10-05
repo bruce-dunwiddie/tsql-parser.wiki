@@ -1,6 +1,6 @@
 ## Select Statement Parsing
 
-Fiddle: https://dotnetfiddle.net/R8yhFu
+[Example .Net Fiddle](https://dotnetfiddle.net/Hz0TvA)
 
 T-SQL:
 ```sql
@@ -116,7 +116,7 @@ Result:
 
 ## Token Parsing
 
-Fiddle: https://dotnetfiddle.net/zT5jdv
+[Example .Net Fiddle](https://dotnetfiddle.net/zVPqlg)
 
 T-SQL:
 ```sql
